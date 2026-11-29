@@ -1,3 +1,4 @@
+const IC={cam:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>',vol:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>',mute:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -11,7 +12,7 @@ function seed(){
   const teams=["Sao Băng","Hổ Xám","Phượng Hoàng","Sóng Xanh"].map(n=>({id:uid(),name:"Đội "+n}));
   const matches=mk(teams.map(t=>t.id));
   [[2,1],[0,0],[3,1],[1,2]].forEach((s,i)=>{matches[i].hs=s[0];matches[i].as=s[1]});
-  return {cfg:{name:"Giải đấu Liên Quân",subtitle:"Vòng tròn tính điểm, mỗi đội gặp nhau một lần."},teams,matches,accounts:[],players:demoP(),squads:[],notes:[{id:uid(),text:"Chào mừng đến với giải đấu! Thông báo từ ban tổ chức sẽ hiện ở đây.",t:Date.now()}],arr:{size:5,mode:"same"}};
+  return {cfg:{name:"Giải đấu Liên Quân",subtitle:"Vòng tròn tính điểm, mỗi đội gặp nhau một lần"},teams,matches,accounts:[],players:demoP(),squads:[],notes:[{id:uid(),text:"Chào mừng đến với giải đấu! Thông báo từ ban tổ chức sẽ hiện ở đây.",t:Date.now()}],arr:{size:5,mode:"same"}};
 }
 const load=()=>{try{return JSON.parse(localStorage.getItem(K))}catch{return null}};
 let S=load()||seed();
@@ -94,7 +95,7 @@ const jo=$("#jo"),shutJ=()=>{jo.hidden=true};
 function drawJoin(){
   if($("#site").hidden)jo.hidden=true;
   const r=myReg(),lv=r?r.name+" ("+r.stars+" sao: "+LV[r.stars-1]+")":"",w=r&&r.st==="pending";
-  $("#cta").textContent=!r?"Đăng ký tham gia":w?"Chờ duyệt…":"Đã đăng ký ✓";
+  $("#cta").textContent=!r?"Đăng ký tham gia":w?"Chờ duyệt…":"Đã đăng ký";
   $("#jrw").hidden=!!r;$("#jd").hidden=!r;
   if(r){$("#jt0").textContent=w?"Đã gửi đăng ký":"Đăng ký thành công";$("#jt").textContent=w?lv+" đang chờ ban tổ chức duyệt. Bạn chưa thể đăng ký lại.":lv+" đã vào danh sách tham gia."}
   document.querySelectorAll("#sb button").forEach(b=>{b.classList.toggle("on",+b.dataset.s<=pick);b.setAttribute("aria-checked",+b.dataset.s===pick)});
@@ -231,7 +232,7 @@ function drawNotes(){
   document.querySelectorAll(".bell").forEach(b=>{b.setAttribute("aria-label",u?"Thông báo, "+u+" chưa đọc":"Thông báo");b.setAttribute("aria-expanded",npOpen)});
   
   np.hidden=!npOpen;
-  if(npOpen)np.innerHTML=`<div class="nh"><span>Thông báo từ ban tổ chức</span><button type="button" class="spk" data-auto>${autoOn()?"🔊 Tự đọc: bật":"🔇 Tự đọc: tắt"}</button></div>`+(n.map(x=>`<div class="ni${x.t>seenAt?" new":""}"><p>${esc(x.text)}</p><small>${esc(fdt(x.t))}</small><button type="button" class="spk" data-say="${x.id}" aria-label="Đọc to">🔊</button></div>`).join("")||`<p class="ne">Chưa có thông báo nào.</p>`);
+  if(npOpen)np.innerHTML=`<div class="nh"><span>Thông báo từ ban tổ chức</span><button type="button" class="spk" data-auto>${autoOn()?IC.vol+"Tự đọc: bật":IC.mute+"Tự đọc: tắt"}</button></div>`+(n.map(x=>`<div class="ni${x.t>seenAt?" new":""}"><p>${esc(x.text)}</p><small>${esc(fdt(x.t))}</small><button type="button" class="spk" data-say="${x.id}" aria-label="Đọc to">${IC.vol}</button></div>`).join("")||`<p class="ne">Chưa có thông báo nào.</p>`);
 }
 function drawNl(){
   $("#nl").innerHTML=[...S.notes].sort((a,b)=>b.t-a.t).map(x=>`<div class="m"><span class="t">${esc(x.text)} <span class="hint">· ${x.to?"riêng cho "+esc(S.accounts.find(a=>a.id===x.to)?.u||"?"):"gửi tất cả"} · ${esc(fdt(x.t))}</span></span><button class="del" data-dn="${x.id}">Xóa</button></div>`).join("")||"<p>Chưa gửi thông báo nào.</p>";
@@ -306,11 +307,11 @@ function drawChat(go){
   if(!chOpen)return;
   const{L,can,info}=chState(),me=curId(),p=myReg(),el=$("#chL"),end=el.scrollHeight-el.scrollTop-el.clientHeight<40;
   document.querySelectorAll("#chT button").forEach(b=>b.classList.toggle("on",b.dataset.ck===chK));
-  $("#chD").hidden=chK!=="dm";$("#chI").textContent=info;$("#chA").textContent=chAuto()[chK]?"🔊 Tự đọc: bật":"🔇 Tự đọc: tắt";
+  $("#chD").hidden=chK!=="dm";$("#chI").textContent=info;$("#chA").innerHTML=chAuto()[chK]?IC.vol+"Tự đọc: bật":IC.mute+"Tự đọc: tắt";
   const cp=new Map();
   S.chat.forEach(m=>{if(m.k!=="dm")return;const q=m.fa===me?S.players.find(x=>x.id===m.to):p&&m.to===p.id?S.players.find(x=>x.acc===m.fa):null;if(q)cp.set(q.id,q.name)});
   $("#chC").innerHTML=[...cp.values()].map(n=>`<button type="button" data-n="${esc(n)}">${esc(n)}</button>`).join("");
-  el.innerHTML=L.map(m=>{const mi=m.fa===me;return `<div class="cmsg${mi?" me":""}" data-id="${m.id}"><small>${mi?"Bạn":esc(m.fn)} · ${new Date(m.t).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})}</small>${esc(m.x)}<button type="button" class="spk" data-say="${m.id}" aria-label="Đọc to">🔊</button></div>`}).join("")||`<p class="hint">Chưa có tin nhắn.</p>`;
+  el.innerHTML=L.map(m=>{const mi=m.fa===me;return `<div class="cmsg${mi?" me":""}" data-id="${m.id}"><small>${mi?"Bạn":esc(m.fn)} · ${new Date(m.t).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})}</small>${esc(m.x)}<button type="button" class="spk" data-say="${m.id}" aria-label="Đọc to">${IC.vol}</button></div>`}).join("")||`<p class="hint">Chưa có tin nhắn.</p>`;
   $("#chTx").disabled=$("#chF button").disabled=!can;
   if(go||end)el.scrollTop=el.scrollHeight;
   rdMark();
@@ -384,7 +385,7 @@ const wake=()=>{if(!act){act=true;setTimeout(()=>{autoRead();autoChat();musSync(
 ["click","keydown","touchend"].forEach(ev=>addEventListener(ev,wake,true));
 $("#np").addEventListener("click",e=>{
   const a=e.target.closest("[data-auto]"),b=e.target.closest("[data-say]");
-  if(a){const v=!autoOn();try{localStorage.setItem(AK,v?"1":"0")}catch{}if(!v)stopSay();a.textContent=v?"🔊 Tự đọc: bật":"🔇 Tự đọc: tắt"}
+  if(a){const v=!autoOn();try{localStorage.setItem(AK,v?"1":"0")}catch{}if(!v)stopSay();a.innerHTML=v?IC.vol+"Tự đọc: bật":IC.mute+"Tự đọc: tắt"}
   if(b){const x=S.notes.find(n=>n.id===b.dataset.say);if(x)say(x.text,"n"+x.id)}});
 $("#chL").addEventListener("click",e=>{
   const c=e.target.closest(".cmsg");if(!c||String(getSelection()))return;
@@ -435,9 +436,9 @@ function drawGroup(){
     can=!cap&&p&&p.acc&&M.some(x=>x.id===p.id),cp=cap&&M.find(x=>x.id===cap),n=el.filter(x=>V[x.id]).length;
   $("#gNm").textContent=nm;
   $("#gAv").innerHTML=av?`<img src="${av}" alt="">`:esc(nm.slice(0,1).toUpperCase());
-  $("#gSt").textContent=cp?"👑 Đội trưởng: "+cp.name:el.length?"Đã bầu "+n+"/"+el.length+(S.tie[sq.id]?" · Hòa phiếu, cả đội bầu lại":""):"Chưa có thành viên nào có tài khoản để bầu";
-  $("#gAct").innerHTML=cp&&p&&cp.id===p.id?`<button type="button" class="gv" data-av>📷 Đặt avatar nhóm</button>`:"";
-  $("#gL").innerHTML=M.map(x=>{const mine=V[p&&p.id]===x.id;return `<div class="gm"><div class="gt">${avImg(x.acc)}<b>${esc(x.name)}</b>${badgeE(x.acc)}${cap===x.id?" 👑":""}${can?`<button type="button" class="gv${mine?" on":""}" data-vote="${x.id}">${mine?"✓ Đã bầu":"Bầu đội trưởng"}</button>`:""}${cap?`<small>${el.filter(y=>V[y.id]===x.id).length} phiếu</small>`:""}</div><div class="gs"><span>K ${x.k||0}</span><span>A ${x.a||0}</span><span>MVP ${x.mvp||0}</span></div></div>`}).join("")||`<p class="hint">Đội chưa có thành viên.</p>`}
+  $("#gSt").textContent=cp?"Đội trưởng: "+cp.name:el.length?"Đã bầu "+n+"/"+el.length+(S.tie[sq.id]?" · Hòa phiếu, cả đội bầu lại":""):"Chưa có thành viên nào có tài khoản để bầu";
+  $("#gAct").innerHTML=cp&&p&&cp.id===p.id?`<button type="button" class="gv" data-av>${IC.cam}Đặt avatar nhóm</button>`:"";
+  $("#gL").innerHTML=M.map(x=>{const mine=V[p&&p.id]===x.id;return `<div class="gm"><div class="gt">${avImg(x.acc)}<b>${esc(x.name)}</b>${badgeE(x.acc)}${cap===x.id?" · đội trưởng":""}${can?`<button type="button" class="gv${mine?" on":""}" data-vote="${x.id}">${mine?"✓ Đã bầu":"Bầu đội trưởng"}</button>`:""}${cap?`<small>${el.filter(y=>V[y.id]===x.id).length} phiếu</small>`:""}</div><div class="gs"><span>K ${x.k||0}</span><span>A ${x.a||0}</span><span>MVP ${x.mvp||0}</span></div></div>`}).join("")||`<p class="hint">Đội chưa có thành viên.</p>`}
 function vote(cid){
   S.votes??={};S.cap??={};S.tie??={};
   const p=myReg(),sq=mySq();
@@ -628,12 +629,12 @@ function drawShop(){
   $("#shW").hidden=!shOpen;if(!shOpen)return;
   {const ae=document.activeElement;if(ae&&ae.tagName==="INPUT"&&ae.closest("#shL"))return}
   const bal=S.coins[id]||0,inv=S.inv[id]||[],eq=S.eq[id]||{},pend=S.creq.find(r=>r.acc===id);
-  $("#shBal").textContent="🪙 "+bal+" coin";
+  $("#shBal").innerHTML='<i class="cn"></i>'+bal+" coin";
   document.querySelectorAll("#shT button").forEach(b=>b.classList.toggle("on",b.dataset.st===shTab));
   $("#shL").innerHTML=shTab==="coin"
     ?walletHTML()
     :SHOP.map(it=>{const own=inv.includes(it.id),on=eq[it.t]===it.id;
-      return `<div class="gm shi"><div>${it.m?mfr(`<span class="tav ph"></span>`," sm",it.id):`<span class="shp" style="background:${it.c||"rgba(255,255,255,.12)"}">${it.e||""}</span>`}<b>${esc(it.n)}</b><small>${own?"Đã sở hữu":"🪙 "+it.p+" coin"}</small></div>${own?`<button type="button" class="gv${on?" on":""}" data-eq="${it.id}">${on?"✓ Đang dùng":"Dùng"}</button>`:`<button type="button" class="gv" data-buy="${it.id}"${bal<it.p?" disabled":""}>${bal<it.p?"Thiếu coin":"Mua"}</button>`}</div>`}).join("")}
+      return `<div class="gm shi"><div>${it.m?mfr(`<span class="tav ph"></span>`," sm",it.id):`<span class="shp" style="background:${it.c||"rgba(255,255,255,.12)"}">${it.e||""}</span>`}<b>${esc(it.n)}</b><small>${own?"Đã sở hữu":'<i class="cn"></i>'+it.p+" coin"}</small></div>${own?`<button type="button" class="gv${on?" on":""}" data-eq="${it.id}">${on?"Đang dùng":"Dùng"}</button>`:`<button type="button" class="gv" data-buy="${it.id}"${bal<it.p?" disabled":""}>${bal<it.p?"Thiếu coin":"Mua"}</button>`}</div>`}).join("")}
 $("#shB").onclick=()=>{shOpen=!shOpen;if(shOpen){if(chOpen){chOpen=false;drawChat()}if(gOpen){gOpen=false;drawGroup()}if(pfOpen){pfOpen=false;drawPf()}}drawShop()};
 $("#chB").addEventListener("click",()=>{if(chOpen&&shOpen){shOpen=false;drawShop()}});
 $("#gB").addEventListener("click",()=>{if(gOpen&&shOpen){shOpen=false;drawShop()}});
