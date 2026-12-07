@@ -14,38 +14,68 @@
 #login{position:relative;overflow:hidden;isolation:isolate}
 #login .lvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none}
 #login::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
- background:radial-gradient(ellipse at 50% 55%,rgba(6,14,46,.58),rgba(6,14,46,.22) 70%),linear-gradient(180deg,rgba(6,14,46,.35),rgba(6,14,46,.05) 40%,rgba(6,14,46,.45))}
+ background:radial-gradient(ellipse at 50% 55%,rgba(6,14,46,.50),rgba(6,14,46,.18) 70%),linear-gradient(180deg,rgba(6,14,46,.30),rgba(6,14,46,.04) 40%,rgba(6,14,46,.40))}
 #login .bgx{background:none!important;opacity:0!important}
-#login #lw{position:relative;background:rgba(8,18,56,.50);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
- border:1px solid rgba(170,210,255,.38);border-radius:20px;padding:20px 18px;
- box-shadow:0 10px 40px rgba(10,30,110,.45),inset 0 0 28px rgba(120,170,255,.10)}
-#login #lw h1,#login #lw .sb{text-shadow:0 2px 12px rgba(5,12,40,.7)}
 
-/* ===== Hai nút Đăng nhập / Đăng ký: nổi màu theo nền ===== */
-#login .lt{display:flex;gap:12px}
-#login .lt button{flex:1;position:relative;cursor:pointer;font-weight:600;letter-spacing:.2px;color:#fff;
- border-radius:14px;padding:12px 10px;border:1px solid transparent;transition:transform .18s,box-shadow .25s,filter .25s;
- text-shadow:0 1px 8px rgba(0,0,0,.45)}
-#login .lt button[data-lt="in"]{background:linear-gradient(135deg,rgba(60,130,255,.55),rgba(90,225,255,.38));border-color:rgba(140,215,255,.75);
- box-shadow:0 0 12px rgba(80,170,255,.55),0 0 28px rgba(60,130,255,.35),inset 0 0 14px rgba(150,220,255,.28);animation:gIn 3.2s ease-in-out infinite}
-#login .lt button[data-lt="up"]{background:linear-gradient(135deg,rgba(255,60,90,.55),rgba(255,130,150,.34));border-color:rgba(255,150,170,.75);
- box-shadow:0 0 12px rgba(255,70,100,.55),0 0 28px rgba(255,50,90,.35),inset 0 0 14px rgba(255,170,185,.26);animation:gUp 3.2s ease-in-out infinite .6s}
-#login .lt button:hover{transform:translateY(-2px);filter:brightness(1.18)}
-#login .lt button:active{transform:scale(.97)}
-#login .lt button.on,#login .lt button.act,#login .lt button.active,#login .lt button.sel,#login .lt button[aria-selected="true"]{filter:brightness(1.3) saturate(1.15)}
-#login .lt button[data-lt="in"].on,#login .lt button[data-lt="in"].act,#login .lt button[data-lt="in"].active,#login .lt button[data-lt="in"].sel,#login .lt button[data-lt="in"][aria-selected="true"]{box-shadow:0 0 18px rgba(110,200,255,.9),0 0 42px rgba(60,130,255,.6),inset 0 0 18px rgba(170,230,255,.4)}
-#login .lt button[data-lt="up"].on,#login .lt button[data-lt="up"].act,#login .lt button[data-lt="up"].active,#login .lt button[data-lt="up"].sel,#login .lt button[data-lt="up"][aria-selected="true"]{box-shadow:0 0 18px rgba(255,110,135,.9),0 0 42px rgba(255,50,90,.6),inset 0 0 18px rgba(255,190,200,.4)}
-@keyframes gIn{50%{box-shadow:0 0 18px rgba(110,200,255,.85),0 0 40px rgba(60,130,255,.55),inset 0 0 16px rgba(170,230,255,.38)}}
-@keyframes gUp{50%{box-shadow:0 0 18px rgba(255,110,135,.85),0 0 40px rgba(255,50,90,.55),inset 0 0 16px rgba(255,190,200,.36)}}
+/* ===== Khung đăng nhập / đăng ký theo mẫu ===== */
+#login #lw{position:relative!important;isolation:isolate;--fh:79px;border:0!important;box-shadow:none!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important;padding:0!important;
+ background:url(login-ui/frame-mid.png) 0 calc(52px + var(--fh) - 1px)/100% calc(100% - 52px - 2*var(--fh) + 2px) no-repeat!important}
+#login #lw::before,#login #lw::after{content:"";position:absolute;left:0;right:0;height:var(--fh);z-index:-1;pointer-events:none;background-repeat:no-repeat;background-size:100% 100%}
+#login #lw::before{top:52px;background-image:url(login-ui/frame-top.png)}
+#login #lw::after{bottom:0;background-image:url(login-ui/frame-bot.png)}
+#login #lw form{margin:0!important;padding:46px 36px 72px!important;background:none!important;border:0!important;box-shadow:none!important}
 
-/* Nút chính (Đăng ký / Đăng nhập / Vào xem giải đấu): xanh pha đỏ như nền */
-#login .go{color:#fff;border:1px solid rgba(190,225,255,.7);border-radius:14px;
- background:linear-gradient(120deg,#2f6bff,#6aa8ff 45%,#ff5577);background-size:180% 100%;
- box-shadow:0 0 16px rgba(90,160,255,.65),0 0 34px rgba(255,70,110,.35);animation:gGo 4s ease-in-out infinite;text-shadow:0 1px 8px rgba(0,0,0,.4)}
-@keyframes gGo{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
-#login input{background:rgba(10,22,70,.55);border:1px solid rgba(160,205,255,.45);color:#fff;border-radius:12px}
-#login input:focus{outline:none;border-color:#8cd0ff;box-shadow:0 0 14px rgba(110,190,255,.6)}
-@media (prefers-reduced-motion:reduce){#login .lt button,#login .go{animation:none}}
+/* hai tab Đăng nhập / Đăng ký */
+#login #lw .lt{display:flex!important;gap:6px;height:44px;margin:0 0 8px!important;padding:0!important;background:none!important;border:0!important}
+#login #lw .lt button{flex:1;min-width:0;height:44px;box-sizing:border-box;margin:0!important;padding:0 2px!important;background:none!important;
+ box-shadow:none!important;border-radius:0!important;border-style:solid!important;border-color:transparent!important;
+ color:#fff!important;font:600 13px/44px "Be Vietnam Pro",system-ui,sans-serif!important;white-space:nowrap;cursor:pointer;
+ text-shadow:0 0 8px rgba(120,170,255,.9),0 1px 2px rgba(0,10,60,.8);transition:filter .2s,transform .15s;-webkit-tap-highlight-color:transparent;animation:none!important}
+#login #lw .lt button[data-lt="in"]{border-width:0 27px 0 57px!important;border-image:url(login-ui/tab-in.png) 0 100 0 215 fill/0 27px 0 57px stretch!important}
+#login #lw .lt button[data-lt="up"]{border-width:0 27px 0 60px!important;border-image:url(login-ui/tab-up.png) 0 100 0 225 fill/0 27px 0 60px stretch!important;
+ text-shadow:0 0 8px rgba(255,120,150,.9),0 1px 2px rgba(60,0,20,.8)}
+#login #lw .lt button:hover{transform:translateY(-1px);filter:brightness(1.18)}
+#login #lw .lt button:active{transform:scale(.97)}
+#login #lw.vs .lt button:not(.vsel){filter:saturate(.55) brightness(.7)}
+#login #lw.vs .lt button.vsel{filter:brightness(1.12) drop-shadow(0 0 6px rgba(150,195,255,.75))}
+#login #lw.vs .lt button[data-lt="up"].vsel{filter:brightness(1.12) drop-shadow(0 0 6px rgba(255,130,160,.75))}
+
+/* tiêu đề dạng banner lửa */
+#login #lw h1{display:flex;align-items:center;justify-content:center;box-sizing:border-box;aspect-ratio:564/223;margin:0 -14px 4px!important;padding:7% 10% 0!important;
+ background:url(login-ui/banner-in.png) center/100% 100% no-repeat!important;text-align:center;
+ font:italic 800 25px/1.1 "Be Vietnam Pro",system-ui,sans-serif!important;letter-spacing:.2px;color:#f3f7ff!important;
+ text-shadow:0 0 10px rgba(110,170,255,.95),0 2px 0 rgba(15,35,120,.85),0 0 22px rgba(255,80,120,.35)}
+#login #lw #lf h1{aspect-ratio:622/260;background-image:url(login-ui/banner-up.png)!important}
+#login #lw #cf h1,#login #lw #fp h1{font-size:21px!important}
+#login #lw .sb{margin:6px 0 4px!important;text-align:center;font-size:13px;line-height:1.45;color:#cddaff!important;text-shadow:0 1px 8px rgba(5,12,40,.8)}
+#login #lw .sb b{color:#fff}
+
+/* ô nhập */
+#login #lw input{display:block;box-sizing:border-box;width:100%!important;height:52px;margin:12px 0 0!important;padding:0 4px!important;background:none!important;
+ color:#fff!important;font:500 15px "Be Vietnam Pro",system-ui,sans-serif!important;border-radius:0!important;box-shadow:none!important;outline:none!important;
+ border-style:solid!important;border-color:transparent!important;border-width:0 25px 0 49px!important;
+ border-image:url(login-ui/field-user.png) 0 60 0 120 fill/0 25px 0 49px stretch!important;transition:filter .2s}
+#login #lw #lc,#login #lw #ic{border-image:url(login-ui/field-lock.png) 0 60 0 120 fill/0 25px 0 49px stretch!important}
+#login #lw input::placeholder{color:#9db4f2;opacity:1}
+#login #lw input:focus{filter:brightness(1.25) drop-shadow(0 0 7px rgba(110,190,255,.85))}
+#login #lw input:-webkit-autofill{-webkit-text-fill-color:#fff;transition:background-color 99999s}
+
+/* nút chính */
+#login #lw .go{display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%!important;height:58px;margin:16px 0 0!important;padding:0 2px!important;
+ background:none!important;color:#fff!important;font:700 14px "Be Vietnam Pro",system-ui,sans-serif!important;white-space:nowrap;cursor:pointer;
+ border-radius:0!important;box-shadow:none!important;animation:none!important;border-style:solid!important;border-color:transparent!important;border-width:0 31px 0 69px!important;
+ border-image:url(login-ui/btn.png) 0 96 0 215 fill/0 31px 0 69px stretch!important;
+ text-shadow:0 1px 8px rgba(0,0,0,.5),0 0 12px rgba(120,170,255,.7);transition:filter .2s,transform .15s;-webkit-tap-highlight-color:transparent}
+#login #lw .go:hover{filter:brightness(1.18) drop-shadow(0 0 8px rgba(130,180,255,.7))}
+#login #lw .go:active{transform:scale(.98)}
+
+/* link nhỏ dưới nút */
+#login #lw .lnk{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:14px 0 0!important;padding:0!important;background:none!important;border:0!important;
+ color:#6fb0ff!important;font:500 13.5px "Be Vietnam Pro",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-shadow:0 1px 6px rgba(0,10,50,.7)}
+#login #lw .lnk::before,#login #lw .lnk::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#3f86ff)}
+#login #lw .lnk::after{background:linear-gradient(90deg,#3f86ff,transparent)}
+@media (prefers-reduced-motion:reduce){#login #lw *{transition:none!important}}
 </style>
 </head>
 <body>
@@ -94,4 +124,12 @@
 </div></section>
 
 <script src="music-data.js"></script>
-<script src="app.js"></script></body></html>
+<script src="app.js"></script>
+<script>(function(){try{var w=document.getElementById('lw');if(!w)return;var tin=w.querySelector('.lt [data-lt="in"]'),tup=w.querySelector('.lt [data-lt="up"]');if(!tin||!tup)return;
+var map={li:'in',fp:'in',lf:'up',cf:'up'};
+function sync(){var cur=null;for(var k in map){var f=document.getElementById(k);if(f&&getComputedStyle(f).display!=='none'){cur=map[k];break}}
+w.classList.add('vs');tin.classList.toggle('vsel',cur==='in');tup.classList.toggle('vsel',cur==='up')}
+var mo=new MutationObserver(sync);for(var k in map){var f=document.getElementById(k);if(f)mo.observe(f,{attributes:true,attributeFilter:['hidden','style','class']})}
+sync();
+function fh(){w.style.setProperty('--fh',(w.offsetWidth*150/647).toFixed(1)+'px')}fh();
+if(window.ResizeObserver)new ResizeObserver(fh).observe(w);else addEventListener('resize',fh)}catch(e){}})();</script></body></html>
