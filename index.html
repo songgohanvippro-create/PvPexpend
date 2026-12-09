@@ -87,6 +87,13 @@
 #login #lw form{position:relative}
 #login #lw .bcv{position:absolute;left:22px;top:40px;width:calc(100% - 44px);height:auto;aspect-ratio:576/246;z-index:-1;pointer-events:none;display:block}
 #login #lw.bv #li h1,#login #lw.bv #lf h1,#login #lw.bv #cf h1,#login #lw.bv #fp h1{background-image:none!important;aspect-ratio:576/246!important;margin-bottom:-10px!important;padding:0 10% 3%!important}
+
+/* ===== Nền video khu vực người chơi ===== */
+#site{position:relative;isolation:isolate}
+#site .pvid{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none}
+#site::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(4,8,30,.22),rgba(4,8,30,.10) 40%,rgba(4,8,30,.32))}
+#site .stage,#site .hero{background:transparent!important}
+#site .bgx{background:none!important;opacity:0!important}
 </style>
 </head>
 <body>
@@ -98,7 +105,7 @@
 
 <section id="vClient"><div class="np" id="np" hidden></div>
 <div id="login" class="stage"><video class="lvid" autoplay muted loop playsinline preload="auto" poster="login-bg.jpg" aria-hidden="true"><source src="login-bg.mp4" type="video/mp4"></video><div class="rune"></div><div class="bgx"></div><canvas class="fx"></canvas><button class="bell" type="button" aria-label="Thông báo" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.4-1.8H9.6A2.5 2.5 0 0 0 12 22zm7-6.5V11a7 7 0 0 0-5.5-6.8V3.5a1.5 1.5 0 0 0-3 0v.7A7 7 0 0 0 5 11v4.5L3 17.5V19h18v-1.5z"/></svg><b class="bd" hidden></b></button><div id="lw"><div class="lt" role="tablist"><button type="button" data-lt="in">Đăng nhập</button><button type="button" data-lt="up">Đăng ký</button></div><form id="lf"><h1>Đăng ký</h1><p class="sb">Nhập tên tài khoản của bạn rồi bấm Đăng ký</p><input id="lu" type="text" placeholder="Tên tài khoản" required maxlength="30" autocomplete="username" autocapitalize="none"><p id="err"></p><button class="go">Đăng ký</button></form><form id="cf" hidden><h1>Mã đăng nhập</h1><p class="sb">Tài khoản <b id="pn"></b> đã đăng ký. Ban tổ chức sẽ gửi mã riêng cho bạn, hãy xem ở chuông thông báo góc trên bên phải.</p><input id="lc" type="text" inputmode="numeric" placeholder="Nhập mã đăng nhập" required autocomplete="one-time-code"><p id="err2"></p><button class="go">Vào xem giải đấu</button><button type="button" class="lnk" id="lb">Đổi tên tài khoản</button></form><form id="li"><h1>Đăng nhập</h1><p class="sb">Nhập đúng tên tài khoản và mã đăng nhập do ban tổ chức gửi</p><input id="iu" type="text" placeholder="Tên tài khoản" required maxlength="30" autocomplete="username" autocapitalize="none"><input id="ic" type="text" inputmode="numeric" placeholder="Mã đăng nhập" required autocomplete="one-time-code"><p id="ierr"></p><button class="go">Đăng nhập</button><button type="button" class="lnk" id="fg">Quên mật khẩu?</button></form><form id="fp" hidden><h1>Quên mật khẩu</h1><p class="sb">Nhập đúng tên tài khoản. Mã đăng nhập sẽ được gửi vào chuông thông báo của tài khoản đó.</p><input id="fu" type="text" placeholder="Tên tài khoản" required maxlength="30" autocomplete="username" autocapitalize="none"><p id="ferr"></p><button class="go">Gửi mã vào thông báo</button><button type="button" class="lnk" id="fb">Quay lại đăng nhập</button></form></div></div>
-<div id="site" hidden>
+<div id="site" hidden><video class="pvid" autoplay muted loop playsinline preload="auto" poster="player-bg.jpg" aria-hidden="true"><source src="player-bg.mp4" type="video/mp4"></video>
 <header class="hero stage"><div class="rune"></div><div class="bgx"></div><canvas class="fx"></canvas><div class="hin"><div class="top"><button id="cta" class="go">Đăng ký tham gia</button><div class="bw"><button class="bell" type="button" aria-label="Thông báo" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.4-1.8H9.6A2.5 2.5 0 0 0 12 22zm7-6.5V11a7 7 0 0 0-5.5-6.8V3.5a1.5 1.5 0 0 0-3 0v.7A7 7 0 0 0 5 11v4.5L3 17.5V19h18v-1.5z"/></svg><b class="bd" hidden></b></button><button id="out">Đăng xuất</button></div></div><h1 id="h"></h1><p class="subt" id="s"></p>
 <div class="lead" id="ld" hidden><svg class="cr" viewBox="0 0 24 24"><path d="M3 18h18l-1.5-9-4.5 4-3-7-3 7-4.5-4z"/></svg><div><small>Đang dẫn đầu</small><b id="ln"></b></div><strong><span id="lpt"></span><em>điểm</em></strong></div></div></header>
 <main class="cm"><div class="panel"><div class="rh"><div class="tabs" id="rt"><button type="button" data-rt="team">Xếp hạng đội đấu</button><button type="button" data-rt="solo">Xếp hạng cá nhân</button></div><div class="tabs" id="rp" hidden><button type="button" data-pk="k">Siêu hạ gục</button><button type="button" data-pk="a">Siêu hỗ trợ</button><button type="button" data-pk="mvp">Siêu MVP</button></div></div><div class="tw" id="wt"><table><thead><tr><th>#</th><th class="n">Đội</th><th>Trận</th><th>Thắng</th><th>Hòa</th><th>Thua</th><th>Hiệu số</th><th>Điểm</th></tr></thead><tbody id="tb"></tbody></table></div><div class="tw" id="ws" hidden><table><thead><tr><th>#</th><th class="n">Người chơi</th><th id="sh">K</th></tr></thead><tbody id="sbd"></tbody></table></div></div>
@@ -179,4 +186,10 @@ if(v.requestVideoFrameCallback){var loop=function(){draw();v.requestVideoFrameCa
 else{setInterval(draw,42)}
 v.addEventListener('loadeddata',draw);
 }catch(e){}})();</script>
+<script>(function(){try{var st=document.getElementById('site');if(!st)return;var v=st.querySelector('.pvid');if(!v)return;
+v.muted=true;v.defaultMuted=true;
+function pl(){if(st.hidden)return;var p=v.play();if(p&&p.catch)p.catch(function(){})}
+new MutationObserver(pl).observe(st,{attributes:true,attributeFilter:['hidden','style','class']});
+['touchstart','click','pointerdown'].forEach(function(e){addEventListener(e,pl,{passive:true})});
+pl()}catch(e){}})();</script>
 </body></html>
