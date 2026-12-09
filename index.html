@@ -107,10 +107,8 @@
 #site .tabs button[data-gx]{background:linear-gradient(135deg,#3f6dff,#8a4dff 55%,#ff4fb4)!important;color:#fff!important;border-color:rgba(255,255,255,.55)!important;
  box-shadow:0 0 14px rgba(140,100,255,.75),0 0 26px rgba(255,70,170,.35)!important;text-shadow:0 0 8px rgba(255,255,255,.5);-webkit-backdrop-filter:none;backdrop-filter:none}
 #site .tabs button{box-shadow:0 0 10px rgba(90,110,255,.22)}
-/* các nút tròn nổi (chat, cá nhân, cửa hàng, nhóm, nhạc) */
-#site .cbub,#site .gbub,#site .pfbub,#site .shbub,#mus,#site [data-gx="b"]{background:radial-gradient(circle at 30% 22%,#6f9bff,#6a3dff 52%,#b8329a)!important;
- border:1px solid rgba(200,210,255,.75)!important;box-shadow:0 0 12px rgba(110,140,255,.85),0 0 26px rgba(255,70,170,.45),inset 0 0 10px rgba(255,255,255,.18)!important}
-#site .cbub svg,#site .gbub svg,#site .pfbub svg,#site .shbub svg,#mus svg,#site [data-gx="b"] svg{filter:drop-shadow(0 0 4px rgba(255,255,255,.7))}
+/* tắt chuyển động khi script đang cập nhật màu để không bị nháy xám */
+html.gxs #site *{transition:none!important}
 </style>
 </head>
 <body>
@@ -211,26 +209,33 @@ new MutationObserver(pl).observe(st,{attributes:true,attributeFilter:['hidden','
 pl()}catch(e){}})();</script>
 <script>(function(){try{
 var st=document.getElementById('site');if(!st)return;
+var root=document.documentElement;
+var SKIP='.cbub,.gbub,.pfbub,.shbub,.mus';
 function nums(c){var m=c.match(/-?[\d.]+/g);if(!m||m.length<3)return null;var v=m.map(parseFloat);if(/^color\(/.test(c)){v=[v[0]*255,v[1]*255,v[2]*255].concat(v.length>3?[v[3]]:[1])}return [v[0],v[1],v[2],v.length>3?v[3]:1]}
 function neu(c,lo,hi,am){var v=nums(c);if(!v)return false;var mx=Math.max(v[0],v[1],v[2]),mn=Math.min(v[0],v[1],v[2]);return v[3]>=am&&mx-mn<=16&&mx>=lo&&mx<=hi}
 function bgNeutral(cs){var bi=cs.backgroundImage;
  if(bi&&bi!=='none'){if(/url\(/.test(bi))return false;var cl=bi.match(/rgba?\([^)]*\)|color\([^)]*\)/g);if(!cl||!cl.length)return false;var any=false;for(var i=0;i<cl.length;i++){var v=nums(cl[i]);if(!v)return false;if(v[3]<.05)continue;if(!neu(cl[i],10,125,.05))return false;if(v[3]>=.25)any=true}return any}
  return neu(cs.backgroundColor,10,125,.25)}
 function rad(cs,w,h){var r=cs.borderTopLeftRadius||'0';var n=parseFloat(r)||0;if(/%$/.test(r))n=n/100*Math.min(w,h);return n}
-var timer=null;
-function sched(){if(timer)return;timer=setTimeout(function(){timer=null;scan()},150)}
-function scan(){
- if(st.hidden)return;
- var els=[].slice.call(st.querySelectorAll('*'));var mus=document.getElementById('mus');if(mus)els.push(mus);
- for(var i=0;i<els.length;i++){els[i].removeAttribute('data-gx');els[i].removeAttribute('data-gxb')}
+function collect(roots){var seen=new Set(),list=[];
+ roots.forEach(function(r){if(!r||r.nodeType!==1||!st.contains(r))return;
+  if(!seen.has(r)){seen.add(r);list.push(r)}
+  var ds=r.querySelectorAll('*');for(var i=0;i<ds.length;i++){if(!seen.has(ds[i])){seen.add(ds[i]);list.push(ds[i])}}});
+ return list}
+function apply(els){
+ if(st.hidden||!els.length)return;
+ root.classList.add('gxs');
+ var i,e;
+ for(i=0;i<els.length;i++){els[i].removeAttribute('data-gx');els[i].removeAttribute('data-gxb')}
  var jobs=[];
- for(i=0;i<els.length;i++){var e=els[i];var tn=e.tagName;
+ for(i=0;i<els.length;i++){e=els[i];var tn=e.tagName;
   if(tn==='VIDEO'||tn==='CANVAS'||tn==='SCRIPT'||tn==='STYLE'||e.namespaceURI==='http://www.w3.org/2000/svg')continue;
+  if(e.matches(SKIP)||e.closest(SKIP))continue;
   var r=e.getBoundingClientRect();if(!r.width&&!r.height)continue;
-  var cs=getComputedStyle(e),kind=null,bd=false;
-  if(bgNeutral(cs)){var w=r.width,h=r.height,rr=rad(cs,w,h);
-   if(w<=80&&h<=80&&Math.abs(w-h)<=4&&rr>=Math.min(w,h)/2-1)kind='b';
-   else if(h<=14)kind='t';
+  var cs=getComputedStyle(e),kind=null,bd=false,w=r.width,h=r.height,rr=rad(cs,w,h);
+  if(w<=80&&h<=80&&Math.abs(w-h)<=4&&rr>=Math.min(w,h)/2-1)continue;
+  if(bgNeutral(cs)){
+   if(h<=14)kind='t';
    else if(w<=80&&h<=80)kind='s';
    else if(rr>=8&&w>=100)kind='c';
    else kind='d'}
@@ -238,10 +243,20 @@ function scan(){
   for(var k=0;k<4;k++){var sd=sides[k];if(parseFloat(cs['border'+sd+'Width'])>0&&cs['border'+sd+'Style']!=='none'&&neu(cs['border'+sd+'Color'],10,150,.15)){bd=true;break}}
   if(kind||bd)jobs.push([e,kind,bd])}
  for(i=0;i<jobs.length;i++){if(jobs[i][1])jobs[i][0].setAttribute('data-gx',jobs[i][1]);if(jobs[i][2])jobs[i][0].setAttribute('data-gxb','')}
+ void st.offsetHeight;
+ requestAnimationFrame(function(){root.classList.remove('gxs')});
 }
-new MutationObserver(sched).observe(st,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','style','aria-selected','aria-checked','aria-pressed']});
-var mu=document.getElementById('mus');if(mu)new MutationObserver(sched).observe(mu,{attributes:true,attributeFilter:['class','hidden']});
-addEventListener('resize',sched);
-sched();
+var mo=new MutationObserver(function(recs){
+ var roots=[];
+ for(var i=0;i<recs.length;i++){var r=recs[i];
+  if(r.type==='attributes')roots.push(r.target);
+  else for(var j=0;j<r.addedNodes.length;j++)if(r.addedNodes[j].nodeType===1)roots.push(r.addedNodes[j])}
+ if(roots.length)apply(collect(roots))});
+mo.observe(st,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','style','aria-selected','aria-checked','aria-pressed']});
+var rt=null;
+function full(){apply(collect([st]))}
+addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(full,200)});
+addEventListener('load',full);
+full();
 }catch(e){}})();</script>
 </body></html>
